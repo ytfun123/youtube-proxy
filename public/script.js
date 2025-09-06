@@ -1,0 +1,23 @@
+async function loadVideos(region) {
+  const container = document.getElementById("video-list");
+  container.innerHTML = "Завантаження...";
+  
+  const res = await fetch(`/videos?region=${region}`);
+  const videos = await res.json();
+
+  container.innerHTML = "";
+  videos.forEach(video => {
+    const div = document.createElement("div");
+    div.classList.add("video-item");
+    div.innerHTML = `
+      <h3>${video.title}</h3>
+      <iframe width="480" height="270" 
+        src="https://piped.kavin.rocks/watch?v=${video.videoId}" 
+        frameborder="0" allowfullscreen></iframe>
+    `;
+    container.appendChild(div);
+  });
+}
+
+// Завантажуємо відео за замовчуванням (США)
+loadVideos('US');
