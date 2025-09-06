@@ -7,7 +7,7 @@ async function loadVideos(region) {
     const videos = await res.json();
 
     if (!Array.isArray(videos)) {
-      container.innerHTML = "Помилка завантаження відео";
+      container.innerHTML = "Відео тимчасово недоступні.";
       return;
     }
 
@@ -18,7 +18,7 @@ async function loadVideos(region) {
       div.innerHTML = `
         <h3>${video.title}</h3>
         <iframe width="480" height="270" 
-          src="https://pipedapi.mha.fi/watch?v=${video.videoId}" 
+          src="https://pipedapi.kavin.rocks/watch?v=${video.videoId}" 
           frameborder="0" allowfullscreen></iframe>
       `;
       container.appendChild(div);
@@ -29,5 +29,4 @@ async function loadVideos(region) {
   }
 }
 
-// Завантажуємо відео за замовчуванням (США)
 loadVideos('US');

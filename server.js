@@ -6,7 +6,7 @@ const app = express();
 app.use(cors());
 app.use(express.static("public"));
 
-const PIPED_SERVER = "https://pipedapi.mha.fi";
+const PIPED_SERVER = "https://pipedapi.kavin.rocks";
 
 app.get("/videos", async (req, res) => {
   const region = req.query.region || "US";
